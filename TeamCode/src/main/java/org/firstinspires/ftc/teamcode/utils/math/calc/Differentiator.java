@@ -29,19 +29,24 @@ public class Differentiator {
     public double calculate() {
         if (cachedDerivative != null)
             return cachedDerivative;
+        return calculate(currentValue.get());
+    }
+
+    public double calculate(double currentValue) {
+        if (cachedDerivative != null)
+            return cachedDerivative;
 
         if (previousValue == null) {
-            previousValue = currentValue.get();
+            previousValue = currentValue;
             timer.reset();
             return optional.get(); // No previous value to compare to
         }
 
         double deltaTime = timer.seconds();
         if (deltaTime == 0) {
-            return 0; // Prevent division by zero
+            return optional.get(); // Prevent division by zero
         }
 
-        double currentValue = this.currentValue.get();
         double derivative = (currentValue - previousValue) / deltaTime;
         previousValue = currentValue;
         timer.reset();
