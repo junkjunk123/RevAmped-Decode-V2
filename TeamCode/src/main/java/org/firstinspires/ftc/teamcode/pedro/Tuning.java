@@ -2005,9 +2005,7 @@ class AutomatedOffsetsTuner extends OpMode {
         follower.setTeleOpDrive(0, 0, POWER, true);
     }
 
-    /**
-     * This initializes the PoseUpdater as well as the Panels telemetry.
-     */
+    /** This initializes the PoseUpdater as well as the Panels telemetry. */
     @Override
     public void init_loop() {
         telemetryM.debug("This will turn continuously in place for " + RUNTIME + " seconds.");
@@ -2060,57 +2058,43 @@ class AutomatedOffsetsTuner extends OpMode {
         int n = pts.length;
 
         double mx = 0, my = 0;
-        for (Vector p : pts) {
-            mx += p.getXComponent();
-            my += p.getYComponent();
-        }
-        mx /= n;
-        my /= n;
+        for (Vector p : pts) { mx += p.getXComponent(); my += p.getYComponent(); }
+        mx /= n; my /= n;
 
         double Mxx = 0, Myy = 0, Mxy = 0, Mxz = 0, Myz = 0, Mzz = 0;
         for (Vector p : pts) {
             double x = p.getXComponent() - mx, y = p.getYComponent() - my;
-            double z = x * x + y * y;
-            Mxx += x * x;
-            Myy += y * y;
-            Mxy += x * y;
-            Mxz += x * z;
-            Myz += y * z;
-            Mzz += z * z;
+            double z = x*x + y*y;
+            Mxx += x*x; Myy += y*y; Mxy += x*y;
+            Mxz += x*z; Myz += y*z; Mzz += z*z;
         }
-        Mxx /= n;
-        Myy /= n;
-        Mxy /= n;
-        Mxz /= n;
-        Myz /= n;
-        Mzz /= n;
+        Mxx/=n; Myy/=n; Mxy/=n; Mxz/=n; Myz/=n; Mzz/=n;
 
-        double Mz = Mxx + Myy;
-        double CovXy = Mxx * Myy - Mxy * Mxy;
-        double VarZ = Mzz - Mz * Mz;
+        double Mz    = Mxx + Myy;
+        double CovXy = Mxx*Myy - Mxy*Mxy;
+        double VarZ  = Mzz - Mz*Mz;
 
-        double A3 = 4 * Mz;
-        double A2 = -3 * Mz * Mz - Mzz;
-        double A1 = VarZ * Mz + 4 * CovXy * Mz - Mxz * Mxz - Myz * Myz;
-        double A0 = Mxz * (Mxz * Myy - Myz * Mxy) + Myz * (Myz * Mxx - Mxz * Mxy) - VarZ * CovXy;
+        double A3 = 4*Mz;
+        double A2 = -3*Mz*Mz - Mzz;
+        double A1 = VarZ*Mz + 4*CovXy*Mz - Mxz*Mxz - Myz*Myz;
+        double A0 = Mxz*(Mxz*Myy - Myz*Mxy) + Myz*(Myz*Mxx - Mxz*Mxy) - VarZ*CovXy;
         double A22 = A2 + A2;
         double A33 = A3 + A3 + A3;
 
         double x = 0, y = A0;
         for (int iter = 0; iter < 99; iter++) {
-            double dy = A1 + x * (A22 + A33 * x);
-            double xnew = x - y / dy;
+            double dy   = A1 + x*(A22 + A33*x);
+            double xnew = x - y/dy;
             if (xnew == x || !Double.isFinite(xnew)) break;
-            double ynew = A0 + xnew * (A1 + xnew * (A2 + xnew * A3));
+            double ynew = A0 + xnew*(A1 + xnew*(A2 + xnew*A3));
             if (Math.abs(ynew) >= Math.abs(y)) break;
-            x = xnew;
-            y = ynew;
+            x = xnew; y = ynew;
         }
 
-        double det = x * x - x * Mz + CovXy;
-        double cxc = (Mxz * (Myy - x) - Myz * Mxy) / det / 2.0;
-        double cyc = (Myz * (Mxx - x) - Mxz * Mxy) / det / 2.0;
-        double r = Math.sqrt(cxc * cxc + cyc * cyc + Mz);
+        double det = x*x - x*Mz + CovXy;
+        double cxc = (Mxz*(Myy - x) - Myz*Mxy) / det / 2.0;
+        double cyc = (Myz*(Mxx - x) - Mxz*Mxy) / det / 2.0;
+        double r   = Math.sqrt(cxc*cxc + cyc*cyc + Mz);
 
         Vector center = new Vector();
         center.setOrthogonalComponents(cxc + mx, cyc + my);
@@ -2125,22 +2109,22 @@ class AutomatedOffsetsTuner extends OpMode {
 
         for (int iter = 0; iter < 200; iter++) {
             double[] res = new double[n];
-            double[] da = new double[n];
-            double[] db = new double[n];
-            double[] dr = new double[n];
+            double[] da  = new double[n];
+            double[] db  = new double[n];
+            double[] dr  = new double[n];
 
             for (int i = 0; i < n; i++) {
-                double dx = pts[i].getXComponent() - a;
-                double dy = pts[i].getYComponent() - b;
-                double dist = Math.sqrt(dx * dx + dy * dy);
+                double dx   = pts[i].getXComponent() - a;
+                double dy   = pts[i].getYComponent() - b;
+                double dist = Math.sqrt(dx*dx + dy*dy);
                 if (dist < 1e-4) continue;
                 res[i] = dist - r;
-                da[i] = -dx / dist;
-                db[i] = -dy / dist;
-                dr[i] = -1.0;
+                da[i]  = -dx/dist;
+                db[i]  = -dy/dist;
+                dr[i]  = -1.0;
             }
 
-            double[][] jCols = {da, db, dr};
+            double[][] jCols = { da, db, dr };
 
             Matrix JtJ = new Matrix(3, 3);
             Matrix Jtf = new Matrix(3, 1);
@@ -2158,7 +2142,7 @@ class AutomatedOffsetsTuner extends OpMode {
             }
 
             double gradNorm = 0;
-            for (int i = 0; i < 3; i++) gradNorm += Jtf.get(i, 0) * Jtf.get(i, 0);
+            for (int i = 0; i < 3; i++) gradNorm += Jtf.get(i,0) * Jtf.get(i,0);
             if (Math.sqrt(gradNorm) * 2 < 1e-12) break;
 
             Matrix invJtJ = Matrix.inverse3x3(JtJ);
