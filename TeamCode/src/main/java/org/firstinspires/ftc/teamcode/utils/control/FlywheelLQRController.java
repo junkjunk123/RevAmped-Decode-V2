@@ -31,12 +31,12 @@ public class FlywheelLQRController {
     }
 
     private double computeFeedforward() {
-        //if any static ff or smth seems helpful
+        //if any ff seems helpful
         return 0.0;
     }
 
     private double computeDisturbance(double measuredVelocity, double measuredCurrent) {
-        return 2 * K_t * measuredCurrent - J * differentiator.calculate(measuredVelocity) - frictionTorque;
+        return 2 * K_t * measuredCurrent - J * differentiator.calculate(measuredVelocity) - frictionTorque; //2 * K_t to model having 2 motors
     }
 
     public double update(double measuredVelocity, double measuredCurrent, double targetVelocity) {
