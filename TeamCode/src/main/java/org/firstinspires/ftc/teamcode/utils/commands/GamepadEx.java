@@ -129,4 +129,8 @@ public class GamepadEx {
     public void update() {
         for (BooleanSwitch button : buttons) button.update();
     }
+
+    public Gamepad getGamepad(){
+        return gamepad;
+    }
 }
