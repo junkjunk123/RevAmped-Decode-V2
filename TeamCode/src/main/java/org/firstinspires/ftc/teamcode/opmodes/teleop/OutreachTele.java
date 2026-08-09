@@ -35,21 +35,11 @@ public class OutreachTele extends OpModeCommand {
     private TeleOpStateHandler tsh;
     public static int rumbleMS;
     public enum SwappableControl {
-        GUEST(gamepad_1),
-        ADMIN(gamepad_2);
-
-        private final GamepadEx currentGamepad;
-        SwappableControl(GamepadEx gamepad){
-            currentGamepad = gamepad;
-        }
-
-        public GamepadEx getCurrentGamepad(){
-            return currentGamepad;
-        }
-
+        GUEST,
+        ADMIN
     }
     private SwappableControl driveControl = SwappableControl.GUEST;
-    private SwappableControl armControl = SwappableControl.ADMIN;
+    private SwappableControl armControl = SwappableControl.GUEST;
 
 
     @Override
@@ -66,7 +56,7 @@ public class OutreachTele extends OpModeCommand {
 
         schedule(new Infinite(() -> {
             robot.update();
-            robot.drivetrain.arcadeDrive(driveControl.getCurrentGamepad().getGamepad());
+            robot.drivetrain.arcadeDrive(driveControl == SwappableControl.GUEST ? gamepad1 : gamepad2);
             telemetry.update();
         }));
 
@@ -93,15 +83,15 @@ public class OutreachTele extends OpModeCommand {
         gamepad_1.update();
         gamepad_2.update();
 
-        //Auto Transfer (Robot is at intake AND the sensors are on AND robot has three)
-        if (armControl.getCurrentGamepad().left_bumper.isRisingEdge() || (robot.intake.distanceSensors.isOn()  && robot.intake.hasThree() && tsh.atState(RobotStateHandler.CycleState.INTAKE))){
+//        Auto Transfer (Robot is at intake AND the sensors are on AND robot has three)
+        if ((armControl == SwappableControl.GUEST ? gamepad_1 : gamepad_2).left_bumper.isRisingEdge() || (robot.intake.distanceSensors.isOn()  && robot.intake.hasThree() && tsh.atState(RobotStateHandler.CycleState.INTAKE))){
             schedule(
                     tsh.runTransition(
                             () -> {
                                 schedule(
                                     new Parallel(
                                         robot.transfer(),
-                                        new Instant(() -> gamepad_1.rumble(rumbleMS))
+                                        new Instant(() -> (driveControl == SwappableControl.GUEST ? gamepad_1 : gamepad_2).rumble(rumbleMS))
                                     )
                                 );
                             },
@@ -118,7 +108,7 @@ public class OutreachTele extends OpModeCommand {
         //====================ROBOT DRIVE CONTROLS===================
 
         //Hold Shoot
-        if (armControl.getCurrentGamepad().right_bumper.isRisingEdge()){
+        if ((armControl == SwappableControl.GUEST ? gamepad_1 : gamepad_2).right_bumper.isRisingEdge()){
             schedule(
                 new Sequential(
                     new WaitUntil(() -> robot.flywheel.getController().getMode().equals(FlywheelController.Mode.HOLD)),
@@ -131,7 +121,7 @@ public class OutreachTele extends OpModeCommand {
         }
 
         //Resolve after hold is done rumbles if too close to goal
-        if (armControl.getCurrentGamepad().right_bumper.isFallingEdge()){
+        if ((armControl == SwappableControl.GUEST ? gamepad_1 : gamepad_2).right_bumper.isFallingEdge()){
             schedule(
                 tsh.runTransition(
                     new Sequential(
@@ -144,15 +134,15 @@ public class OutreachTele extends OpModeCommand {
         }
 
         //Near Preset
-        if (armControl.getCurrentGamepad().dpad_down.isRisingEdge()){
+        if ((armControl == SwappableControl.GUEST ? gamepad_1 : gamepad_2).dpad_down.isRisingEdge()){
             robot.shootNear();
         }
         //Medium Preset
-        if (armControl.getCurrentGamepad().dpad_left.isRisingEdge()){
+        if ((armControl == SwappableControl.GUEST ? gamepad_1 : gamepad_2).dpad_left.isRisingEdge()){
             robot.shootMedium();
         }
         //Corner Preset
-        if (armControl.getCurrentGamepad().dpad_right.isRisingEdge()){
+        if ((armControl == SwappableControl.GUEST ? gamepad_1 : gamepad_2).dpad_right.isRisingEdge()){
             robot.shootCorner();
         }
 
