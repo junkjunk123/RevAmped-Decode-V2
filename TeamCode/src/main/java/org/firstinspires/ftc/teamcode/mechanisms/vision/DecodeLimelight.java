@@ -2,8 +2,8 @@ package org.firstinspires.ftc.teamcode.mechanisms.vision;
 
 import androidx.annotation.NonNull;
 
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.Command;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
 import com.pedropathing.math.Vector;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;

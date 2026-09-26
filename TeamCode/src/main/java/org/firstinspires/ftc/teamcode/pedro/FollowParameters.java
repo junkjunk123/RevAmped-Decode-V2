@@ -2,8 +2,8 @@ package org.firstinspires.ftc.teamcode.pedro;
 
 import com.pedropathing.control.PredictiveBrakingCoefficients;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.groups.Sequential;
+import org.firstinspires.ftc.teamcode.ivy.Command;
+import org.firstinspires.ftc.teamcode.ivy.groups.Sequential;
 import com.pedropathing.paths.PathChain;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;

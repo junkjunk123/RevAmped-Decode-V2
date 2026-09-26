@@ -1,10 +1,10 @@
 package org.firstinspires.ftc.teamcode.opmodes.test;
 
-import com.pedropathing.ivy.ICommand;
-import com.pedropathing.ivy.commands.Infinite;
-import com.pedropathing.ivy.commands.Instant;
-import com.pedropathing.ivy.commands.Wait;
-import com.pedropathing.ivy.groups.Sequential;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.commands.Infinite;
+import org.firstinspires.ftc.teamcode.ivy.commands.Instant;
+import org.firstinspires.ftc.teamcode.ivy.commands.Wait;
+import org.firstinspires.ftc.teamcode.ivy.groups.Sequential;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;

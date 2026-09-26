@@ -1,8 +1,8 @@
 package org.firstinspires.ftc.teamcode.mechanisms.intake;
 
-import com.pedropathing.ivy.ICommand;
-import com.pedropathing.ivy.commands.Instant;
-import com.pedropathing.ivy.groups.Parallel;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.commands.Instant;
+import org.firstinspires.ftc.teamcode.ivy.groups.Parallel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Intake {

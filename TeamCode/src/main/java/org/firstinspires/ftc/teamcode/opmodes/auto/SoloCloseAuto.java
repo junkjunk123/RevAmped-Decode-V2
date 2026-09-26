@@ -2,16 +2,16 @@ package org.firstinspires.ftc.teamcode.opmodes.auto;
 
 import static org.firstinspires.ftc.teamcode.opmodes.auto.SoloAuto.GATE_WAIT;
 
-import com.pedropathing.ivy.ICommand;
-import com.pedropathing.ivy.commands.Infinite;
-import com.pedropathing.ivy.commands.Instant;
-import com.pedropathing.ivy.commands.Wait;
-import com.pedropathing.ivy.commands.WaitUntil;
-import com.pedropathing.ivy.groups.Deadline;
-import com.pedropathing.ivy.groups.Loop;
-import com.pedropathing.ivy.groups.Parallel;
-import com.pedropathing.ivy.groups.Race;
-import com.pedropathing.ivy.groups.Sequential;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.commands.Infinite;
+import org.firstinspires.ftc.teamcode.ivy.commands.Instant;
+import org.firstinspires.ftc.teamcode.ivy.commands.Wait;
+import org.firstinspires.ftc.teamcode.ivy.commands.WaitUntil;
+import org.firstinspires.ftc.teamcode.ivy.groups.Deadline;
+import org.firstinspires.ftc.teamcode.ivy.groups.Loop;
+import org.firstinspires.ftc.teamcode.ivy.groups.Parallel;
+import org.firstinspires.ftc.teamcode.ivy.groups.Race;
+import org.firstinspires.ftc.teamcode.ivy.groups.Sequential;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Robot;

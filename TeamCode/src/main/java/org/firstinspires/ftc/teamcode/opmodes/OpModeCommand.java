@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.pedropathing.ivy.ICommand;
-import com.pedropathing.ivy.Scheduler;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;

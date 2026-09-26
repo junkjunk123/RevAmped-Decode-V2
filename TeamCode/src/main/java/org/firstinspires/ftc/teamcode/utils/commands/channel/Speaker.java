@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils.commands.channel;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.ICommand;
-import com.pedropathing.ivy.groups.Sequential;
+import org.firstinspires.ftc.teamcode.ivy.Command;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.groups.Sequential;
 
 import java.util.function.Function;
 

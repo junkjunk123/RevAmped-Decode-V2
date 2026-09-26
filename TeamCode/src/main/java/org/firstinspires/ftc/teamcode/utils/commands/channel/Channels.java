@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils.commands.channel;
 
-import com.pedropathing.ivy.ICommand;
-import com.pedropathing.ivy.commands.Instant;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.commands.Instant;
 
 import java.util.function.Supplier;
 

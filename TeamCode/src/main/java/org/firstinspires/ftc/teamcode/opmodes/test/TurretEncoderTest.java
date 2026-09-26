@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.test;
 import android.util.Log;
 
 import com.acmerobotics.dashboard.config.Config;
-import com.pedropathing.ivy.Scheduler;
+import org.firstinspires.ftc.teamcode.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;

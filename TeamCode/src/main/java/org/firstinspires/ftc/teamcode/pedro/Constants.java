@@ -61,8 +61,10 @@ public class Constants {
             .yVelocity(70.47);
 
     public static PinpointConstants localizerConstants = new PinpointConstants()
-            .forwardPodY(3.747)
-            .strafePodX(-5.243)
+            //.forwardPodY(3.747)
+            //.strafePodX(-5.243)
+            .forwardPodY(0.0)
+            .strafePodX(0.0)
             .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
             .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED);
 
@@ -74,8 +76,10 @@ public class Constants {
             .deadwheelXDir(OctoQuadFWv3.EncoderDirection.REVERSE)
             .deadwheelYDir(OctoQuadFWv3.EncoderDirection.FORWARD)
             .i2cRecoveryMode(OctoQuadFWv3.I2cRecoveryMode.MODE_1_PERIPH_RST_ON_FRAME_ERR)
-            .tcpOffsetYMM(103.4f)
-            .tcpOffsetXMM(129.8f);
+            .tcpOffsetXMM(0)
+            .tcpOffsetYMM(0);
+            //.tcpOffsetYMM(103.4f)
+            //.tcpOffsetXMM(129.8f);
             //.tcpOffsetXMM(132.987f)
             //.tcpOffsetYMM(91.483f);
 

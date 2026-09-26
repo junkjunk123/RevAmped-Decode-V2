@@ -2,10 +2,10 @@ package org.firstinspires.ftc.teamcode.utils.hardware;
 
 import androidx.annotation.NonNull;
 
-import com.pedropathing.ivy.commands.Infinite;
-import com.pedropathing.ivy.commands.Wait;
-import com.pedropathing.ivy.groups.Race;
-import com.pedropathing.ivy.groups.Sequential;
+import org.firstinspires.ftc.teamcode.ivy.commands.Infinite;
+import org.firstinspires.ftc.teamcode.ivy.commands.Wait;
+import org.firstinspires.ftc.teamcode.ivy.groups.Race;
+import org.firstinspires.ftc.teamcode.ivy.groups.Sequential;
 import com.qualcomm.robotcore.hardware.CRServoImplEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;

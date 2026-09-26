@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.utils.commands;
 
-import com.pedropathing.ivy.Command;
+import org.firstinspires.ftc.teamcode.ivy.Command;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;

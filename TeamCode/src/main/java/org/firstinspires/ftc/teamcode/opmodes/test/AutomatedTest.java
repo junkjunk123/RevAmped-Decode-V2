@@ -1,8 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmodes.test;
 
-import com.pedropathing.ivy.commands.Infinite;
-import com.pedropathing.ivy.commands.Instant;
-import com.pedropathing.ivy.groups.Parallel;
+import org.firstinspires.ftc.teamcode.ivy.commands.Infinite;
+import org.firstinspires.ftc.teamcode.ivy.commands.Instant;
+import org.firstinspires.ftc.teamcode.ivy.groups.Parallel;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 

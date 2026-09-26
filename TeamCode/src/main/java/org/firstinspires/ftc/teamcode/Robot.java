@@ -1,12 +1,12 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.pedropathing.ivy.ICommand;
-import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.ivy.commands.Conditional;
-import com.pedropathing.ivy.commands.Instant;
-import com.pedropathing.ivy.commands.Wait;
-import com.pedropathing.ivy.groups.Parallel;
-import com.pedropathing.ivy.groups.Sequential;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.Scheduler;
+import org.firstinspires.ftc.teamcode.ivy.commands.Conditional;
+import org.firstinspires.ftc.teamcode.ivy.commands.Instant;
+import org.firstinspires.ftc.teamcode.ivy.commands.Wait;
+import org.firstinspires.ftc.teamcode.ivy.groups.Parallel;
+import org.firstinspires.ftc.teamcode.ivy.groups.Sequential;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.Range;

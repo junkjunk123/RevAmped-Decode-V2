@@ -1,9 +1,9 @@
 package org.firstinspires.ftc.teamcode.utils.commands;
 
-import com.pedropathing.ivy.ICommand;
-import com.pedropathing.ivy.commands.Instant;
-import com.pedropathing.ivy.commands.WaitUntil;
-import com.pedropathing.ivy.groups.Sequential;
+import org.firstinspires.ftc.teamcode.ivy.ICommand;
+import org.firstinspires.ftc.teamcode.ivy.commands.Instant;
+import org.firstinspires.ftc.teamcode.ivy.commands.WaitUntil;
+import org.firstinspires.ftc.teamcode.ivy.groups.Sequential;
 
 import org.firstinspires.ftc.teamcode.utils.data.AtomicReadOnce;
 
